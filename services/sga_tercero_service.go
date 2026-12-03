@@ -41,7 +41,7 @@ func ActualizarPersona(data []byte) (interface{}, error) {
 					if SegundoApellido, ok := dataToUpdate["SegundoApellido"]; ok {
 						updateTercero["SegundoApellido"] = SegundoApellido
 					}
-					updateTercero["NombreCompleto"] = updateTercero["PrimerNombre"].(string) + " " + updateTercero["SegundoNombre"].(string) + " " + updateTercero["PrimerApellido"].(string) + " " + updateTercero["SegundoApellido"].(string)
+					updateTercero["NombreCompleto"] = updateTercero["PrimerApellido"].(string) + " " + updateTercero["SegundoApellido"].(string) + " " + updateTercero["PrimerNombre"].(string) + " " + updateTercero["SegundoNombre"].(string)
 					if FechaNacimiento, ok := dataToUpdate["FechaNacimiento"]; ok {
 						updateTercero["FechaNacimiento"] = time_bogota.TiempoCorreccionFormato(FechaNacimiento.(string))
 					}
@@ -181,7 +181,7 @@ func GuardarPersona(data []byte) (interface{}, error) {
 				"Id": 1,
 			}
 			guardarpersona := map[string]interface{}{
-				"NombreCompleto":      tercero["PrimerNombre"].(string) + " " + tercero["SegundoNombre"].(string) + " " + tercero["PrimerApellido"].(string) + " " + tercero["SegundoApellido"].(string),
+				"NombreCompleto":      tercero["PrimerApellido"].(string) + " " + tercero["SegundoApellido"].(string) + " " + tercero["PrimerNombre"].(string) + " " + tercero["SegundoNombre"].(string),
 				"PrimerNombre":        tercero["PrimerNombre"],
 				"SegundoNombre":       tercero["SegundoNombre"],
 				"PrimerApellido":      tercero["PrimerApellido"],
